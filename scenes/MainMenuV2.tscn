@@ -14,7 +14,6 @@
 [ext_resource type="StyleBox" uid="uid://dieilt543v4jr" path="res://assets/prefabs/UI/mmv2/styles/helpcontent.tres" id="10_votqb"]
 [ext_resource type="Texture2D" uid="uid://bt0mut7t2b5hr" path="res://assets/prefabs/UI/mmv2/icons/star.png" id="11_qlx78"]
 [ext_resource type="Script" uid="uid://dhgfn0cmlivnf" path="res://scripts/mmv2/online_levels.gd" id="11_tu4us"]
-[ext_resource type="Texture2D" uid="uid://doyevnw41frt" path="res://assets/prefabs/UI/mmv2/icons/filter.png" id="12_ht387"]
 [ext_resource type="Script" uid="uid://dtf8shjpxyfcn" path="res://scripts/mmv2/settings.gd" id="12_vbh0a"]
 [ext_resource type="PackedScene" uid="uid://dktmqw6memcns" path="res://assets/prefabs/UI/mmv2/settingslist.tscn" id="13_0srtr"]
 [ext_resource type="Texture2D" uid="uid://ch65n6sh8cgk8" path="res://assets/prefabs/UI/mmv2/icons/left.png" id="13_4p3lw"]
@@ -623,7 +622,7 @@ backspace_deletes_composite_character_enabled = true
 [node name="ClearQuery" type="PanelContainer" parent="MainMenuControlContainer/Control/OnlineLevels/CenterContainer/VBoxContainer/HBoxContainer" unique_id=885103225]
 layout_mode = 2
 
-[node name="Inner" type="TextureButton" parent="MainMenuControlContainer/Control/OnlineLevels/CenterContainer/VBoxContainer/HBoxContainer/ClearQuery" unique_id=1252311126]
+[node name="Clear" type="TextureButton" parent="MainMenuControlContainer/Control/OnlineLevels/CenterContainer/VBoxContainer/HBoxContainer/ClearQuery" unique_id=1252311126]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 texture_normal = ExtResource("5_adtn5")
@@ -633,7 +632,7 @@ stretch_mode = 0
 [node name="Refresh" type="PanelContainer" parent="MainMenuControlContainer/Control/OnlineLevels/CenterContainer/VBoxContainer/HBoxContainer" unique_id=1577250939]
 layout_mode = 2
 
-[node name="Inner" type="TextureButton" parent="MainMenuControlContainer/Control/OnlineLevels/CenterContainer/VBoxContainer/HBoxContainer/Refresh" unique_id=1804419641]
+[node name="RefreshButton" type="TextureButton" parent="MainMenuControlContainer/Control/OnlineLevels/CenterContainer/VBoxContainer/HBoxContainer/Refresh" unique_id=1804419641]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 texture_normal = ExtResource("6_apsaa")
@@ -643,27 +642,17 @@ stretch_mode = 0
 [node name="FilterFeatured" type="PanelContainer" parent="MainMenuControlContainer/Control/OnlineLevels/CenterContainer/VBoxContainer/HBoxContainer" unique_id=1086620507]
 layout_mode = 2
 
-[node name="Inner" type="TextureButton" parent="MainMenuControlContainer/Control/OnlineLevels/CenterContainer/VBoxContainer/HBoxContainer/FilterFeatured" unique_id=1098290841]
+[node name="FilterFeatured" type="TextureButton" parent="MainMenuControlContainer/Control/OnlineLevels/CenterContainer/VBoxContainer/HBoxContainer/FilterFeatured" unique_id=1098290841]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 texture_normal = ExtResource("11_qlx78")
 ignore_texture_size = true
 stretch_mode = 0
 
-[node name="Order" type="PanelContainer" parent="MainMenuControlContainer/Control/OnlineLevels/CenterContainer/VBoxContainer/HBoxContainer" unique_id=1677695932]
-layout_mode = 2
-
-[node name="Inner" type="TextureButton" parent="MainMenuControlContainer/Control/OnlineLevels/CenterContainer/VBoxContainer/HBoxContainer/Order" unique_id=1131105618]
-custom_minimum_size = Vector2(32, 32)
-layout_mode = 2
-texture_normal = ExtResource("12_ht387")
-ignore_texture_size = true
-stretch_mode = 0
-
 [node name="PagePrev" type="PanelContainer" parent="MainMenuControlContainer/Control/OnlineLevels/CenterContainer/VBoxContainer/HBoxContainer" unique_id=1907403583]
 layout_mode = 2
 
-[node name="Inner" type="TextureButton" parent="MainMenuControlContainer/Control/OnlineLevels/CenterContainer/VBoxContainer/HBoxContainer/PagePrev" unique_id=285961935]
+[node name="PrevPage" type="TextureButton" parent="MainMenuControlContainer/Control/OnlineLevels/CenterContainer/VBoxContainer/HBoxContainer/PagePrev" unique_id=285961935]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 texture_normal = ExtResource("13_4p3lw")
@@ -673,12 +662,23 @@ stretch_mode = 0
 [node name="PageNext" type="PanelContainer" parent="MainMenuControlContainer/Control/OnlineLevels/CenterContainer/VBoxContainer/HBoxContainer" unique_id=90303727]
 layout_mode = 2
 
-[node name="Inner" type="TextureButton" parent="MainMenuControlContainer/Control/OnlineLevels/CenterContainer/VBoxContainer/HBoxContainer/PageNext" unique_id=1507606350]
+[node name="Forward" type="TextureButton" parent="MainMenuControlContainer/Control/OnlineLevels/CenterContainer/VBoxContainer/HBoxContainer/PageNext" unique_id=1507606350]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 texture_normal = ExtResource("14_tu4us")
 ignore_texture_size = true
 stretch_mode = 0
+
+[node name="OptionButton" type="OptionButton" parent="MainMenuControlContainer/Control/OnlineLevels/CenterContainer/VBoxContainer/HBoxContainer" unique_id=327049132]
+layout_mode = 2
+selected = 0
+item_count = 3
+popup/item_0/text = "Votes"
+popup/item_0/id = 0
+popup/item_1/text = "Downloads"
+popup/item_1/id = 1
+popup/item_2/text = "Newest"
+popup/item_2/id = 2
 
 [node name="Label" type="Label" parent="MainMenuControlContainer/Control/OnlineLevels/CenterContainer/VBoxContainer" unique_id=1568456390]
 layout_mode = 2
@@ -826,6 +826,13 @@ playback_type = 1
 [connection signal="confirmed" from="MainMenuControlContainer/Control/Settings/RenderSwitchRestartDialog" to="MainMenuControlContainer/Control/Settings" method="_on_render_switch_restart_dialog_confirmed"]
 [connection signal="pressed" from="MainMenuControlContainer/Control/Online/CenterContainer/VBoxContainer/Buttons/Levels/Levels" to="MainMenuControlContainer/Control/Online" method="_on_levels_pressed"]
 [connection signal="pressed" from="MainMenuControlContainer/Control/Online/CenterContainer/VBoxContainer/Back" to="MainMenuControlContainer/Control/Online" method="_on_back_pressed"]
+[connection signal="text_submitted" from="MainMenuControlContainer/Control/OnlineLevels/CenterContainer/VBoxContainer/HBoxContainer/LineEdit" to="MainMenuControlContainer/Control/OnlineLevels" method="_on_line_edit_text_submitted"]
+[connection signal="pressed" from="MainMenuControlContainer/Control/OnlineLevels/CenterContainer/VBoxContainer/HBoxContainer/ClearQuery/Clear" to="MainMenuControlContainer/Control/OnlineLevels" method="_on_clear_pressed"]
+[connection signal="pressed" from="MainMenuControlContainer/Control/OnlineLevels/CenterContainer/VBoxContainer/HBoxContainer/Refresh/RefreshButton" to="MainMenuControlContainer/Control/OnlineLevels" method="_on_refresh_button_pressed"]
+[connection signal="pressed" from="MainMenuControlContainer/Control/OnlineLevels/CenterContainer/VBoxContainer/HBoxContainer/FilterFeatured/FilterFeatured" to="MainMenuControlContainer/Control/OnlineLevels" method="_on_filter_featured_pressed"]
+[connection signal="pressed" from="MainMenuControlContainer/Control/OnlineLevels/CenterContainer/VBoxContainer/HBoxContainer/PagePrev/PrevPage" to="MainMenuControlContainer/Control/OnlineLevels" method="_on_prev_page_pressed"]
+[connection signal="pressed" from="MainMenuControlContainer/Control/OnlineLevels/CenterContainer/VBoxContainer/HBoxContainer/PageNext/Forward" to="MainMenuControlContainer/Control/OnlineLevels" method="_on_forward_pressed"]
+[connection signal="item_selected" from="MainMenuControlContainer/Control/OnlineLevels/CenterContainer/VBoxContainer/HBoxContainer/OptionButton" to="MainMenuControlContainer/Control/OnlineLevels" method="_on_option_button_item_selected"]
 [connection signal="pressed" from="MainMenuControlContainer/Control/OnlineLevels/CenterContainer/VBoxContainer/Back" to="MainMenuControlContainer/Control/OnlineLevels" method="_on_back_pressed"]
 [connection signal="index_pressed" from="MainMenuControlContainer/Control/OnlineLevels/PopupMenu" to="MainMenuControlContainer/Control/OnlineLevels" method="_on_popup_menu_index_pressed"]
 [connection signal="canceled" from="MainMenuControlContainer/Control/OnlineLevels/ConfirmationDialog" to="MainMenuControlContainer/Control/OnlineLevels" method="_on_confirmation_dialog_canceled"]

@@ -1,8 +1,8 @@
 extends CharacterBody3D
 
 # walkspeed and jump height
-var SPEED = 16
-var JUMP_VELOCITY = 50
+@export var SPEED = 16
+@export var JUMP_VELOCITY = 50
 
 #sounds
 @onready var footstep = $Footstep
@@ -202,6 +202,9 @@ func add_Health(amount: float):
 		update_health_bar()
 
 func reset():
+	SPEED = 16
+	JUMP_VELOCITY = 50
+	ProjectSettings.set_setting("physics/3d/default_gravity", 196.2)
 	if $CollisionShape3D:
 		$CollisionShape3D.disabled = false
 	
@@ -386,7 +389,9 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_pressed("ui_accept") and coyote_timer > 0 and not is_climbing and jump_lock <= 0.0:
 		velocity.y = JUMP_VELOCITY
 		coyote_timer = 0
-		$Character/Jump.play()
+		if not GameManager.nfToggle:
+			$Character/Jump.play()
+
 
 	if Input.is_action_just_pressed("Reset") and !GameManager.data.RToggle:
 		reset()

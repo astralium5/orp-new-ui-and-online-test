@@ -173,7 +173,12 @@ func _level_from_binary(raw_bytes: PackedByteArray) -> void:
 		var classname = _read_binary_string(sp)
 		var shape = _read_binary_string(sp) if has_shape else "Block"
 		var tp_id = _read_binary_string(sp) if is_teleporter else ""
-		
+		var booster_type := ""
+		var booster_power := 0.0
+
+		if classname == "Booster":
+			booster_type = _read_binary_string(sp)
+			booster_power = sp.get_float()
 		var transparency: float = 0.0
 		var pos = Vector3.ZERO
 		var size = Vector3.ONE
@@ -199,6 +204,20 @@ func _level_from_binary(raw_bytes: PackedByteArray) -> void:
 		elif classname == "Teleporter" or classname == "Destination":
 			add_part(pos, rot, size, classname, color, is_not_collidable, transparency, tp_id)
 			spawned_count += 1
+		elif classname == "Booster":
+			add_part(
+				pos,
+				rot,
+				size,
+				"Booster",
+				color,
+				is_not_collidable,
+				transparency,
+				"",
+				booster_type,
+				booster_power
+			)
+			spawned_count += 1
 		elif classname == "Winpad":
 			add_winpad(pos, rot, size, classname, color, is_not_collidable, transparency)
 
@@ -219,7 +238,7 @@ func _build_primitive_parts(shape: String, pos: Vector3, rot: Vector3, size: Vec
 		_:
 			add_part(pos, rot, size, "Part", color, is_disabled, transparency)
 
-func add_part(pos: Vector3, rot_deg: Vector3, size: Vector3, classname: String, color: Color, is_disabled: bool, transparency: float, tp_id: String = "") -> void:
+func add_part(pos: Vector3, rot_deg: Vector3, size: Vector3, classname: String, color: Color, is_disabled: bool, transparency: float, tp_id: String = "", booster_type: String = "", booster_power: float = 0.0) -> void:
 	if part_prefab == null: return
 	var new_part = part_prefab.instantiate()
 	_spawn_parent.add_child(new_part)
@@ -239,7 +258,10 @@ func add_part(pos: Vector3, rot_deg: Vector3, size: Vector3, classname: String, 
 		print("Spawn found at: ", pos)
 		spawn_point = new_part
 		new_part.name = "Spawn"
-		
+	elif classname == "Booster":
+		new_part.set_meta("booster_type", booster_type)
+		new_part.set_meta("booster_power", booster_power)
+		_setup_booster_trigger(new_part, coll)
 	elif classname == "Destination":
 		new_part.name = "Destination_" + tp_id
 		destinations[tp_id] = new_part
@@ -594,7 +616,40 @@ func _setup_teleporter_trigger(part: Node3D, solid_collider: CollisionShape3D, t
 		if body == player or body.is_in_group("player") or body is CharacterBody3D:
 			_teleport_player_to_id(body, tp_id)
 	)
+func _setup_booster_trigger(part: Node3D, solid_collider: CollisionShape3D) -> void:
+	if solid_collider == null:
+		return
 
+	solid_collider.disabled = true
+
+	var area = Area3D.new()
+	area.name = "BoosterArea"
+	part.add_child(area)
+
+	var trigger_collider = solid_collider.duplicate()
+	trigger_collider.disabled = false
+	area.add_child(trigger_collider)
+
+	area.body_entered.connect(func(body):
+		if body == player or body.is_in_group("player") or body is CharacterBody3D:
+			var boost_type = part.get_meta("booster_type", "")
+			var boost_power = part.get_meta("booster_power", 0.0)
+
+			boostPlayer(body, boost_type, boost_power)
+	)
+func boostPlayer(player_body: CharacterBody3D, boost_type: String, strength: float) -> void:
+	match boost_type:
+		"jump":
+			$Player.JUMP_VELOCITY = strength
+
+		"speed":
+			$Player.SPEED = strength
+
+		"gravity":
+			ProjectSettings.set_setting("physics/3d/default_gravity", strength)
+
+		_:
+			print("Unknown booster type: ", boost_type)
 func _teleport_player_to_id(player_body: Node3D, tp_id: String) -> void:
 	if destinations.has(tp_id):
 		var dest_node = destinations[tp_id]

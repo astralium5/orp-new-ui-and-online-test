@@ -6,9 +6,11 @@ extends Control
 var request = 0
 var level_button = preload("res://assets/prefabs/UI/mmv2/levelbutton.tscn")
 var httpc = Httpc.new()
-
+var page = 1
 var downloading = false
-
+var filterfeature = ""
+var sort_by = ""
+var searchquery = ""
 func _setstate(state) -> void:
 	statusLabel.text = state
 	pass
@@ -71,22 +73,21 @@ func _putresults(results) -> void:
 	pass
 
 
-func _search(query="", page=1, featured="", order="id") -> void:
+func _search(query=searchquery, pagesearch=page, featured=filterfeature, order=sort_by) -> void:
 	_setstate("Loading...")
+	
 	for thing in levelsContainer.get_children():
 		thing.queue_free()
+	
 	var result = await httpc.request(current_scene, "getlevelsv2", false, [
 		"q=" + str(query),
 		"f=" + str(featured),
 		"o=" + str(order),
-		"p=" + str(page)
+		"p=" + str(pagesearch)
 	])
-	
 	if result.success:
 		_setstate("%d results, page %d" % [len(result.data.data), page])
 		_putresults(result.data.data)
-	
-	pass
 
 
 func onSwitch() -> void:
@@ -97,3 +98,48 @@ func onSwitch() -> void:
 func _on_back_pressed() -> void:
 	current_scene.switchToScreen("Online")
 	pass # Replace with function body.
+func _on_forward_pressed() -> void:
+	page+=1
+	_search()
+
+
+func _on_prev_page_pressed() -> void:
+	if page > 0:
+		page -= 1
+		_search()
+
+func _on_refresh_button_pressed() -> void:
+	_search()
+
+
+func _on_filter_featured_pressed() -> void:
+	if filterfeature == "":
+		$CenterContainer/VBoxContainer/HBoxContainer/FilterFeatured.modulate = Color.GOLD
+		filterfeature = "1"
+	elif filterfeature == "1":
+		$CenterContainer/VBoxContainer/HBoxContainer/FilterFeatured.modulate = Color.GRAY
+		filterfeature = "0"
+	elif filterfeature == "0":
+		$CenterContainer/VBoxContainer/HBoxContainer/FilterFeatured.modulate = Color.WHITE
+		filterfeature = ""
+
+	_search()
+
+
+func _on_clear_pressed() -> void:
+	$CenterContainer/VBoxContainer/HBoxContainer/LineEdit.text = ""
+
+func _on_option_button_item_selected(index: int) -> void:
+	match index:
+		0:
+			sort_by = "votes"
+		1:
+			sort_by = "downloads"
+		2:
+			sort_by = "id"
+	_search()
+
+
+func _on_line_edit_text_submitted(new_text: String) -> void:
+	searchquery = new_text
+	_search()

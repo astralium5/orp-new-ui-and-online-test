@@ -50,7 +50,6 @@ func reloadLevels() -> void:
 			"difficulty": str(level.Difficulty).to_lower()
 		})
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	reloadLevels()
 
@@ -77,7 +76,6 @@ func _execute_search(new_text: String) -> void:
 		if not is_instance_valid(entry.node):
 			continue
 			
-		# 1. Exact / Substring match check (highest priority)
 		var is_direct_match = entry.name.contains(query) or entry.creator.contains(query)
 		
 		if is_direct_match:
@@ -91,7 +89,6 @@ func _execute_search(new_text: String) -> void:
 		
 		entry.node.visible = max_score >= FUZZY_THRESHOLD
 
-# Calculates string similarity from 0.0 (completely different) to 1.0 (identical)
 func _get_fuzzy_score(str1: String, str2: String) -> float:
 	var distance = _levenshtein_distance(str1, str2)
 	var max_len = float(maxi(str1.length(), str2.length()))

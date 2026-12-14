@@ -14,6 +14,7 @@ const TARGETRATIO = 16.0/9.0
 @export var shiftlocked:bool = false
 @export var alljump:bool = false
 @export var nfToggle:bool = false
+@export var autodownload: bool = false
 @export var RToggle:bool = false
 @export var menuTransitions:bool = true
 @export var RobloxStuds:bool = false # should be a string later for more material if needed

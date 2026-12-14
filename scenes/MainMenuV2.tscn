@@ -22,19 +22,12 @@
 [ext_resource type="Script" uid="uid://ct618qal1u18a" path="res://scripts/mmv2/global.gd" id="14_mjjo8"]
 [ext_resource type="Texture2D" uid="uid://soaw2oei1cwr" path="res://assets/prefabs/UI/mmv2/icons/right.png" id="14_tu4us"]
 [ext_resource type="Shader" uid="uid://6yxke1lha146" path="res://assets/prefabs/UI/mmv2/onlinebutton.gdshader" id="15_3snd7"]
-[ext_resource type="Texture2D" uid="uid://lwnl0dun1b67" path="res://assets/prefabs/UI/mmv2/icons/person.png" id="15_6mx0w"]
 [ext_resource type="Texture2D" uid="uid://c46sk3oh4yj3b" path="res://assets/prefabs/UI/mmv2/icons/levels.png" id="16_3snd7"]
 [ext_resource type="AudioStream" uid="uid://dmeg3ta1lwx2k" path="res://assets/sounds/orpington.wav" id="26_40yas"]
 [ext_resource type="AudioStream" uid="uid://dx52itdn1kpkq" path="res://assets/sounds/click.mp3" id="27_6ju5w"]
 
 [sub_resource type="Theme" id="Theme_8kbp2"]
 BoxContainer/constants/separation = 10
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_7o41x"]
-shader = ExtResource("15_3snd7")
-shader_parameter/color_top = Color(1, 1, 1, 1)
-shader_parameter/color_bottom = Color(1, 1, 1, 0)
-shader_parameter/angle_degrees = 90.00002137500002
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_6mx0w"]
 shader = ExtResource("15_3snd7")
@@ -479,7 +472,7 @@ offset_right = 1280.0
 offset_bottom = 720.0
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MainMenuControlContainer/Control/Online/CenterContainer" unique_id=1362838233]
-custom_minimum_size = Vector2(420, 0)
+custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 theme = SubResource("Theme_8kbp2")
 alignment = 1
@@ -494,40 +487,9 @@ theme_override_styles/normal = ExtResource("5_v26qe")
 text = "Online"
 
 [node name="Buttons" type="HBoxContainer" parent="MainMenuControlContainer/Control/Online/CenterContainer/VBoxContainer" unique_id=1221781703]
+propagate_maximum_size = false
 layout_mode = 2
-
-[node name="Account" type="PanelContainer" parent="MainMenuControlContainer/Control/Online/CenterContainer/VBoxContainer/Buttons" unique_id=362729087]
-clip_contents = true
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_styles/panel = ExtResource("14_a32bq")
-
-[node name="Contents" type="VBoxContainer" parent="MainMenuControlContainer/Control/Online/CenterContainer/VBoxContainer/Buttons/Account" unique_id=2008676077]
-layout_mode = 2
-theme_override_constants/separation = 0
-
-[node name="TextureRect" type="TextureRect" parent="MainMenuControlContainer/Control/Online/CenterContainer/VBoxContainer/Buttons/Account/Contents" unique_id=1481795031]
-material = SubResource("ShaderMaterial_7o41x")
-layout_mode = 2
-offset_transform_enabled = true
-offset_transform_position = Vector2(45, 0)
-offset_transform_scale = Vector2(1.2, 1.2)
-texture = ExtResource("15_6mx0w")
-expand_mode = 4
-
-[node name="Label" type="Label" parent="MainMenuControlContainer/Control/Online/CenterContainer/VBoxContainer/Buttons/Account/Contents" unique_id=1413989778]
-layout_mode = 2
-offset_transform_enabled = true
-offset_transform_position = Vector2(10, -10)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
-theme_override_constants/shadow_offset_x = 3
-theme_override_constants/shadow_offset_y = 3
-theme_override_font_sizes/font_size = 28
-text = "Login"
-
-[node name="Login" type="Button" parent="MainMenuControlContainer/Control/Online/CenterContainer/VBoxContainer/Buttons/Account" unique_id=1194415719]
-z_index = -1
-layout_mode = 2
+alignment = 1
 
 [node name="Levels" type="PanelContainer" parent="MainMenuControlContainer/Control/Online/CenterContainer/VBoxContainer/Buttons" unique_id=1784600687]
 clip_contents = true

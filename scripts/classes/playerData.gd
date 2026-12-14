@@ -28,6 +28,7 @@ signal VolumeChanged
 @export var onlineLoggedIn = false
 @export var onlineUsername = ""
 @export var onlineAuth = ""
+@export var autodownload = true;
 
 @export var body_colors: Dictionary = {
 	"head": Color.WHITE,

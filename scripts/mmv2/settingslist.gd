@@ -17,7 +17,8 @@ extends VBoxContainer
 	discord_rpc = $DiscordRPC,
 	do_not = $DoNot,
 	volume_slider = $Music/Volume,
-	volume_number = $Music/Volume2
+	volume_number = $Music/Volume2,
+	autodownload = $autodownload
 }
 
 signal changed_renderer
@@ -25,7 +26,7 @@ signal bg_option
 
 func reload() -> void:
 	var render_method = RenderingServer.get_current_rendering_method()
-	var reverse_index_render_method = {"forward_plus":0,"mobile":1,"gl_compatibility":2}
+	var reverse_index_render_method = {"forward_plus": 0, "mobile": 1, "gl_compatibility": 2}
 	stuff.rendering_mode.selected = reverse_index_render_method[render_method]
 	stuff.max_fps.value = GameManager.data.maxFPS
 	stuff.sensitivity_slider.value = GameManager.data.sensitivity
@@ -33,13 +34,14 @@ func reload() -> void:
 	stuff.ctrl_r_to_restart.button_pressed = not GameManager.data.RToggle
 	stuff.fov_slider.value = GameManager.data.fov
 	stuff.fov_number.value = GameManager.data.fov
-	stuff.use_alt_stud.button_pressed = GameManager.RobloxStuds
-	stuff.disable_wobbly.button_pressed = GameManager.data.disableCursorWobble
-	stuff.discord_rpc.button_pressed = GameManager.data.rpc_enabled
-	stuff.do_not.button_pressed = GameManager.data.doNot
+	stuff.use_alt_stud.button_pressed = bool(GameManager.RobloxStuds)
+	stuff.disable_wobbly.button_pressed = bool(GameManager.data.disableCursorWobble)
+	stuff.discord_rpc.button_pressed = bool(GameManager.data.rpc_enabled)
+	stuff.do_not.button_pressed = bool(GameManager.data.doNot)
 	stuff.volume_slider.value = GameManager.data.volume
 	stuff.volume_number.value = GameManager.data.volume
-	pass
+	stuff.autodownload.button_pressed = bool(GameManager.autodownload)
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -127,3 +129,7 @@ func _on_volume_value_changed(value: float) -> void:
 	stuff.volume_number.value = value
 	GameManager.data.volume = value
 	GameManager.apply_volume()
+
+
+func _on_auto_download_toggled(toggled_on: bool) -> void:
+	GameManager.autodownload = toggled_on
